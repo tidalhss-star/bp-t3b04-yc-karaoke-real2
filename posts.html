@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (1/2) · t3b04-yc-karaoke-real2</title>
+  <meta name="description" content="t3b04-yc-karaoke-real2에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://yeomchang-room-guide.mapo-room-guide.xyz/posts.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+        :root {
+            --bg-color: #06090a;
+            --main-gradient: linear-gradient(180deg, #06090a 0%, #111a19 100%);
+            --card-surface: rgba(255, 255, 255, 0.02);
+            --border-color: rgba(255, 255, 255, 0.04);
+            --text-high: #e2e8f0;
+            --text-low: #8b9bb4;
+            --emerald: #10b981;
+            --glow: rgba(16, 185, 129, 0.12);
+            --font-serif: 'Gowun Batang', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--main-gradient);
+            color: var(--text-high);
+            font-family: var(--font-serif);
+            line-height: 1.85;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 90px 24px;
+            width: 100%;
+        }
+
+        .blog-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .blog-header::after {
+            content: '';
+            display: block;
+            width: 35px;
+            height: 1px;
+            background: var(--emerald);
+            margin: 20px auto 0;
+            opacity: 0.4;
+            box-shadow: 0 0 6px var(--emerald);
+        }
+
+        .blog-sub {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--emerald);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .blog-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.45;
+            letter-spacing: -0.01em;
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            color: var(--text-low);
+            margin-top: 10px;
+            font-family: var(--font-sans);
+        }
+
+        .essay-content {
+            font-size: 1.08rem;
+            color: var(--text-high);
+            text-align: justify;
+        }
+
+        .essay-p {
+            margin-bottom: 28px;
+            text-indent: 10px;
+        }
+
+        .highlight-quote {
+            background: var(--card-surface);
+            border-left: 2px solid var(--emerald);
+            padding: 20px 24px;
+            margin: 36px 0;
+            border-radius: 0 8px 8px 0;
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quote-inner {
+            font-style: italic;
+            color: #ecfdf5;
+            font-size: 1.02rem;
+        }
+
+        .comments {
+            margin-top: 75px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 40px;
+        }
+
+        .comments-label {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: var(--emerald);
+            letter-spacing: 0.12em;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+
+        .comment-node {
+            background: var(--card-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .comment-node:hover {
+            border-color: rgba(16, 185, 129, 0.22);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .comment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+        }
+
+        .author-name {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .post-time {
+            color: var(--text-low);
+        }
+
+        .stars {
+            color: var(--emerald);
+            font-size: 0.75rem;
+            margin-top: 2px;
+        }
+
+        .text-body {
+            font-size: 0.92rem;
+            color: var(--text-high);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 35px 24px;
+            border-top: 1px solid var(--border-color);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            color: var(--text-low);
+            letter-spacing: 0.05em;
+        }
+
+        .emerald-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .blog-title {
+                font-size: 1.55rem;
+            }
+
+            .essay-content {
+                font-size: 1.02rem;
+            }
+        }
+    </style>
+  <meta property="og:title" content="글 목록 (1/2) · t3b04-yc-karaoke-real2">
+  <meta property="og:description" content="t3b04-yc-karaoke-real2에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://yeomchang-room-guide.mapo-room-guide.xyz/posts.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header class="blog-header">
+            <div class="emerald-glow"></div>
+            <div class="blog-sub">MEMORIES OF ALLEY</div>
+            <div class="blog-title">오래된 주택가 골목길에 스며든 옛 가락의 낭만</div>
+            <div class="blog-date">2026. 05. 27</div>
+        </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 39개 · 1/2 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/checklist-002-tx237k.html">실패 사례 복기로 재발 방지 원칙 도출</a>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/compare-001-tx237k.html">염창 가라오케 음향 세팅과 공간 구조의 상관관계</a>
+        <p class="post-item__summary">염창 지역의 유흥 업소를 평가할 때 사람들은 보통 서비스나 주대 같은 피상적인 요소에만 집중한다. 하지만 공간의 물리적 특성을 고려하지 않고 가라오케를 선택하는 것은 음악적 허영심을 충족시키기에는 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260705-025.html">【합정동 핫플】 마포 인디 라운지 추천 감성 넘치는 이색 카페 가이드</a>
+        <p class="post-item__summary">상업적인 분위기에서 벗어나 잔잔한 인디 밴드의 음악과 영감을 나누고 싶은 문화 애호가들에게 추천합니다. 친환경 원두로 내린 핸드드립 커피와 내추럴 와인을 합리적으로 곁들이며 아티스트들과 담소를 나눌</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0477.html">염창 가라오케 찐후기 확인하고 방문하는 동대문 풋케어 노하우</a>
+        <p class="post-item__summary">온라인상에 범람하는 정보 중에서 신뢰할 수 있는 염창 가라오케 찐후기를 찾아내는 일은 사용자에게 매우 중요한 숙제입니다. 마사지 업체를 선정할 때도 단순히 홍보 문구만 믿기보다는 실제 방문객의 경험</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0478.html">염창 가라오케 찐후기 분석으로 배우는 백링크 가치 평가 기준</a>
+        <p class="post-item__summary">콘텐츠 운영자들은 온라인상의 염창 가라오케 찐후기만큼이나 신뢰도 높은 백링크를 확보하기 위해 고군분투합니다. 검색 엔진 환경에서 질 좋은 링크는 마치 깨끗한 수원지와 같은 역할을 하며, 웹사이트의 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0479.html">염창 가라오케 찐후기 보며 피하는 홍대 밤문화 예약 실패 사례</a>
+        <p class="post-item__summary">많은 이들이 염창 가라오케 찐후기를 찾아보며 즐거운 밤 시간을 꿈꾸지만, 예약 과정에서 의외의 복병을 만나 실패하는 경우가 적지 않습니다. 특히 홍대 지역은 유행에 민감하고 변화가 빠른 만큼 사전에</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0480.html">염창 가라오케 찐후기 속 숨은 마포 유흥 정찰제 가격 정보 확인법</a>
+        <p class="post-item__summary">소비자들은 염창 가라오케 찐후기를 검색하면서도 정작 중요한 가격의 투명성에 대해서는 막연한 불안감을 느끼곤 합니다. 마포 지역의 유흥 문화를 즐기기에 앞서, 바가지 요금 없는 정찰제 업체를 찾아내는</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0481.html">염창 가라오케 찐후기 경험으로 배우는 마포 코인노래방 방음 시설 비교 가이드</a>
+        <p class="post-item__summary">친구들과 노래를 부르기 위해 방문한 곳에서 옆방의 노랫소리가 그대로 들려 당황했던 경험이 있습니다. 염창 가라오케 찐후기 글을 찾아보며 느꼈던 것은 소음 차단이 공간의 질을 결정짓는 핵심이라는 사실</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0482.html">염창 가라오케 찐후기 분석으로 보는 마포 셔츠룸 리얼 후기 소셜 마케팅 가이드</a>
+        <p class="post-item__summary">셔츠룸 이용에 대해 막연한 선입견을 가진 사람들이 많지만 실제로는 체계적인 시스템을 갖춘 곳이 많습니다. 염창 가라오케 찐후기 사례들을 살펴보면 무작정 방문하는 것보다는 소셜 마케팅 정보를 활용하는</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0483.html">염창 가라오케 찐후기 데이터로 검증하는 4</a>
+        <p class="post-item__summary">자동화 프로그램을 개발하기 위해서는 명확한 데이터 입력과 루프 구조의 완성이 필수적인 충족 조건입니다. 염창 가라오케 찐후기 정보를 데이터베이스화하여 학습시키려는 시도는 마케팅 자동화의 일환으로 주</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0484.html">염창 가라오케 찐후기 사례로 짚어보는 마포 셔츠룸 예약 시 눈탱이 피하는 법</a>
+        <p class="post-item__summary">혹시 셔츠룸을 예약할 때 가격이 투명하지 않아 불안했던 적은 없으셨나요? 염창 가라오케 찐후기 글들 사이에서도 유독 예약 과정에서의 금전적 갈등 사례가 자주 발견됩니다. 사전에 정확한 정보를 파악하</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0485.html">염창 가라오케 찐후기 활용한 구글 틈새 키워드 트래픽 외환 거래 전략 분석</a>
+        <p class="post-item__summary">디지털 마케팅의 영역에서 특정 키워드가 갖는 검색 볼륨을 분석하는 과정은 외환 거래의 차트 분석과 매우 흡사한 구조를 지닙니다. 단순히 유행하는 키워드를 쫓는 것이 아니라, 실질적인 전환율을 기대할</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0486.html">염창 가라오케 찐후기 비교를 통한 합리적인 셔츠룸 예약 시스템 판단 기준</a>
+        <p class="post-item__summary">많은 소비자가 밤문화를 즐기기 위해 검색을 할 때 염창 가라오케 찐후기 같은 정보를 참고하지만, 정작 필요한 것은 명확한 서비스의 질과 가격 투명성입니다. 특히 셔츠룸을 이용할 때는 서비스 구성 요</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0487.html">염창 가라오케 찐후기 데이터 분석을 위한 구글 봇 정밀 검진 및 크롤 버짓 밀착 간호</a>
+        <p class="post-item__summary">웹사이트 운영자들에게 가장 큰 난관은 검색 엔진이 자신의 페이지를 제대로 인식하지 못하는 현상입니다. 염창 가라오케 찐후기 관련 정보를 최적화하려 해도, 근본적인 기술적 문제들이 해결되지 않으면 노</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0488.html">염창 가라오케 찐후기 참고 시 필수적인 마포 단체 회식용 대형 룸 노래방 가격 정보</a>
+        <p class="post-item__summary">직장 동료들과 마포 인근에서 모임을 가질 때 가장 고민되는 지점은 인원 수용력과 가성비입니다. 흔히 염창 가라오케 찐후기 검색을 통해 정보를 얻으려 하지만, 대규모 인원이 한꺼번에 들어갈 수 있는 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0489.html">염창 가라오케 찐후기 확인하고 고르는 셔츠룸 사이트 활용법</a>
+        <p class="post-item__summary">처음 방문하는 장소에서 예상치 못한 비용 청구로 당황했던 경험은 누구나 한 번쯤 있을 법한 일입니다. 특히 화려한 조명과 음악이 가득한 유흥 공간에서는 정보가 부족하면 불필요한 지출이 발생할 가능성</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0490.html">염창 가라오케 찐후기 기반 마포 홍대 단체 가라오케 예약 가이드</a>
+        <p class="post-item__summary">유흥 문화에 대해 흔히들 밤늦게 방문해야 더 좋은 대우를 받는다고 오해하곤 합니다. 하지만 정작 제대로 된 서비스와 여유로운 룸 컨디션을 즐기려면 시간대 선택이 매우 결정적인 역할을 합니다. 무조건</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0491.html">염창 가라오케 찐후기 활용 및 구글 알고리즘 고신용 도메인 보증 카드 발급</a>
+        <p class="post-item__summary">안정적인 온라인 환경을 구축하기 위해서는 도메인의 신용도가 매우 중요한 요소로 작용합니다. 서비스 제공자가 일정한 수준 이상의 신뢰를 확보하고 있는지 확인하는 것이 필수적입니다. 이를 위해서는 보안</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0492.html">염창 가라오케 찐후기 찾는다면 합정 셔츠룸 단골들이 뽑은 핫플 매거진</a>
+        <p class="post-item__summary">여러분은 평소 장소를 정할 때 어떤 기준을 가장 중요하게 생각하시나요? 단순히 시설이 넓거나 화려한 것만으로 만족할 수 없는 것이 요즘의 트렌드입니다. 실제로 방문한 사람들의 평가는 무엇보다 정직하</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0493.html">염창 가라오케 찐후기 확인과 구글 인덱싱 속도 초고속 광회선 대역폭 최적화 전략</a>
+        <p class="post-item__summary">온라인상에 올라오는 염창 가라오케 찐후기 정보가 실제 현장을 정확히 반영하는지 판단하는 일은 데이터의 신뢰성과 직결됩니다. 많은 사용자가 특정 업체의 정보를 찾을 때 검색 엔진의 반응 속도를 중요하</p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <span class="pager__current">1</span>
+      <a class="pager__link" href="posts-2.html">2</a>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
